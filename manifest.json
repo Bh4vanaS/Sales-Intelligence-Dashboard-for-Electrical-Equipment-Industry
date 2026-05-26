@@ -1,0 +1,190 @@
+{
+  "source_file_used": "FY_23-24.csv",
+  "tables": {
+    "dim_date": {
+      "rows": 74343,
+      "columns": [
+        "date_key",
+        "order_date",
+        "outlets_created_on",
+        "order_year",
+        "order_month",
+        "order_quarter",
+        "order_week",
+        "outlet_year",
+        "outlet_month"
+      ]
+    },
+    "dim_product": {
+      "rows": 12064,
+      "columns": [
+        "product_key",
+        "productdivision",
+        "primarycategory",
+        "secondarycategory",
+        "display_category",
+        "alternatecategory",
+        "product",
+        "product_erpid",
+        "ch"
+      ]
+    },
+    "dim_outlet": {
+      "rows": 34884,
+      "columns": [
+        "outlet_key",
+        "outlets_erp_id",
+        "outlets_name",
+        "city",
+        "state",
+        "beats",
+        "beats_erp_id",
+        "outlets_created_on",
+        "outlet_year",
+        "outlet_month"
+      ]
+    },
+    "dim_sales_rep": {
+      "rows": 588,
+      "columns": [
+        "rep_key",
+        "fso_erp_id",
+        "user",
+        "areasalesmanager",
+        "zone",
+        "region",
+        "territory",
+        "user_heb/cpd"
+      ]
+    },
+    "dim_distributor": {
+      "rows": 420,
+      "columns": [
+        "distributor_key",
+        "distributor_erp_id",
+        "distributor",
+        "distributor_state"
+      ]
+    },
+    "dim_geography": {
+      "rows": 11255,
+      "columns": [
+        "geo_key",
+        "zone",
+        "region",
+        "territory",
+        "state",
+        "city",
+        "beats",
+        "beats_erp_id"
+      ]
+    },
+    "fact_orders": {
+      "rows": 338322,
+      "columns": [
+        "order_no",
+        "date_key",
+        "outlet_key",
+        "product_key",
+        "rep_key",
+        "distributor_key",
+        "geo_key",
+        "qty_(unit)",
+        "net_value",
+        "inlac",
+        "productivity",
+        "fal",
+        "fy_ly-cy"
+      ]
+    },
+    "semantic_model": {
+      "rows": 338322,
+      "columns": [
+        "order_no",
+        "date_key",
+        "outlet_key",
+        "product_key",
+        "rep_key",
+        "distributor_key",
+        "geo_key",
+        "qty_(unit)",
+        "net_value",
+        "inlac",
+        "productivity",
+        "fal",
+        "fy_ly-cy",
+        "order_date",
+        "outlets_created_on_x",
+        "order_year",
+        "order_month",
+        "order_quarter",
+        "order_week",
+        "outlet_year_x",
+        "outlet_month_x",
+        "outlets_erp_id",
+        "outlets_name",
+        "city",
+        "state",
+        "beats",
+        "beats_erp_id",
+        "outlets_created_on_y",
+        "outlet_year_y",
+        "outlet_month_y",
+        "productdivision",
+        "primarycategory",
+        "secondarycategory",
+        "display_category",
+        "alternatecategory",
+        "product",
+        "product_erpid",
+        "ch",
+        "fso_erp_id",
+        "user",
+        "areasalesmanager",
+        "zone",
+        "region",
+        "territory",
+        "user_heb/cpd",
+        "distributor_erp_id",
+        "distributor",
+        "distributor_state",
+        "zone_geo",
+        "region_geo",
+        "territory_geo",
+        "state_geo",
+        "city_geo",
+        "beats_geo",
+        "beats_erp_id_geo",
+        "last_order_date",
+        "days_since_last_order",
+        "outlet_status"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "from": "fact_orders.date_key",
+      "to": "dim_date.date_key"
+    },
+    {
+      "from": "fact_orders.outlet_key",
+      "to": "dim_outlet.outlet_key"
+    },
+    {
+      "from": "fact_orders.product_key",
+      "to": "dim_product.product_key"
+    },
+    {
+      "from": "fact_orders.rep_key",
+      "to": "dim_sales_rep.rep_key"
+    },
+    {
+      "from": "fact_orders.distributor_key",
+      "to": "dim_distributor.distributor_key"
+    },
+    {
+      "from": "fact_orders.geo_key",
+      "to": "dim_geography.geo_key"
+    }
+  ]
+}
